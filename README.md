@@ -91,3 +91,8 @@ MIUI/HyperOS 不允许第三方 App 调用系统 `SpeechRecognizer`（一开就 
 - Android 端不保存上次连接的 IP，每次靠自动发现；手动连接需重填
 - 半屏几何取主屏宽度一半，多屏/竖屏以手动拖窗口为准
 - 流式模型对重口音的识别仍有上限，模糊匹配只能保证“定位不丢”，不能纠正错字
+
+## 许可
+
+本项目源码采用 [MIT](LICENSE)。第三方组件（sherpa-onnx、Flutter、思源黑体等）仍按各自原协议分发，详见 [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md)。
+
