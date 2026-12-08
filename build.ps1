@@ -23,10 +23,11 @@ New-Item -ItemType Directory -Force $pcOut | Out-Null
 Copy-Item -Recurse -Force (Join-Path $PSScriptRoot 'build\windows\x64\runner\Release\*') $pcOut
 Copy-Item -Force (Join-Path $PSScriptRoot 'README.md') (Join-Path $pcOut 'README.md')
 
-$ver = '2.5.2'
+$verLine = (Select-String -Path (Join-Path $PSScriptRoot 'pubspec.yaml') -Pattern '^version:').Line
+$ver = $verLine.Split(':')[1].Trim().Split('+')[0]
 
 Write-Host '[3/3] build apk (手机控制端)' -ForegroundColor Cyan
-flutter build apk --release --target lib/controller/main_controller.dart
+flutter build apk --release --target lib/controller/main_controller.dart --target-platform android-arm64,android-arm
 
 $apk = Join-Path $PSScriptRoot 'build\app\outputs\flutter-apk\app-release.apk'
 $apkDir = Join-Path $PSScriptRoot 'dist\apk'
@@ -38,8 +39,6 @@ $packDir = Join-Path $PSScriptRoot "dist\pack\提词器-PC端-$ver"
 if (Test-Path $packDir) { Remove-Item $packDir -Recurse -Force }
 New-Item -ItemType Directory -Force $packDir | Out-Null
 Copy-Item -Recurse -Force (Join-Path $pcOut '*') $packDir
-$scriptMd = Join-Path $PSScriptRoot '青山桥皮鞋专场_直播概要与互动清单_三人版.md'
-if (Test-Path $scriptMd) { Copy-Item -Force $scriptMd (Join-Path $packDir '青山桥皮鞋专场_直播概要与互动清单_三人版.md') }
 $zip = Join-Path $PSScriptRoot "dist\提词器-PC端-$ver.zip"
 if (Test-Path $zip) { Remove-Item $zip -Force }
 Compress-Archive -Path $packDir -DestinationPath $zip -CompressionLevel Optimal

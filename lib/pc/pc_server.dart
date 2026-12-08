@@ -35,6 +35,8 @@ class PcServer extends ChangeNotifier {
 
   bool _fontSaved = false;
   bool get fontIsFirstRun => !_fontSaved;
+
+  /// 「载入示例」用的内置示例稿
   String get sample => _sample;
 
   Future<void> boot() async {

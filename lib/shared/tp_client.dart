@@ -42,14 +42,6 @@ class TpClient {
     if (r.statusCode != 200) throw TpException('HTTP ${r.statusCode}');
   }
 
-  Future<void> progress(double ratio) async {
-    await _http
-        .post(_u('/api/progress'),
-            headers: {'Content-Type': 'application/json; charset=utf-8'}, body: jsonEncode({'ratio': ratio}))
-        .timeout(_timeout)
-        .catchError((_) => http.Response('', 200));
-  }
-
   /// 导播端口发提醒（独立端口 8790），返回当前全部悬浮提醒
   Future<CuePack> cue(String text, int durationMs) async {
     final r = await _http
@@ -68,13 +60,6 @@ class TpClient {
         .post(_u('/api/cue/remove', director: true),
             headers: {'Content-Type': 'application/json; charset=utf-8'}, body: jsonEncode({'id': id}))
         .timeout(_timeout);
-    if (r.statusCode != 200) throw TpException('HTTP ${r.statusCode}');
-    final j = jsonDecode(utf8.decode(r.bodyBytes)) as Map<String, dynamic>;
-    return CuePack.fromJson(j);
-  }
-
-  Future<CuePack> cueState() async {
-    final r = await _http.get(_u('/api/cue', director: true)).timeout(_timeout);
     if (r.statusCode != 200) throw TpException('HTTP ${r.statusCode}');
     final j = jsonDecode(utf8.decode(r.bodyBytes)) as Map<String, dynamic>;
     return CuePack.fromJson(j);

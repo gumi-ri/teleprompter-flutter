@@ -1,5 +1,13 @@
 # 更新记录
 
+## 仓库整理（2026-12）
+
+- 删除单测、IDE 配置、旧系统 ASR 诊断分支与未使用依赖
+- 清理未使用代码：`TpClient.progress`、`TpClient.cueState`、`Cue.visible`
+- `build.ps1` 版本号改读 `pubspec.yaml`，APK 固定 arm64 + arm，去掉演示稿拷贝
+- 新增 `docs/ARCHITECTURE.md`，README 补文档与下载说明
+- 采用 MIT（第三方组件单独声明），仓库公开并发布 `v2.5.2`
+
 ## 2.5.2
 
 - ASR 匹配改为两级：精确匹配 + LCS 模糊匹配（抗错字、漏字、多字，优先就近），未命中保留上次高亮

@@ -18,6 +18,7 @@ windows/        Windows runner
 assets/fonts/   思源黑体 VF（16.9MB，入库）
 tool/           fetch_assets.ps1：拉取不进库的大二进制
 docs/API.md     接口、指令、发现协议
+docs/ARCHITECTURE.md  分层、状态流、ASR 链路
 CHANGELOG.md    版本记录
 build.ps1       一键构建两端
 ```
@@ -55,7 +56,7 @@ flutter build windows --release
 flutter build apk --release --target lib/controller/main_controller.dart --target-platform android-arm64,android-arm
 ```
 
-产物：`dist\pc\teleprompter.exe`、`dist\apk\提词器控制端-2.5.2.apk`、`dist\提词器-PC端-2.5.2.zip`。
+产物：`dist\pc\teleprompter.exe`、`dist\apk\提词器控制端-2.5.2.apk`、`dist\提词器-PC端-2.5.2.zip`。Release 上资产用 ASCII 名（`Teleprompter-2.5.2-android.apk` / `Teleprompter-2.5.2-windows-x64.zip`），避免 GitHub 截断中文。
 
 > Flutter 3.50 把 Material 拆成了独立包，源码统一 `import 'package:material_ui/material_ui.dart';`。
 
@@ -81,9 +82,18 @@ MIUI/HyperOS 不允许第三方 App 调用系统 `SpeechRecognizer`（一开就 
 
 ## 文档
 
+- 架构与状态流：[docs/ARCHITECTURE.md](docs/ARCHITECTURE.md)
 - 接口与指令：[docs/API.md](docs/API.md)
 - 版本记录：[CHANGELOG.md](CHANGELOG.md)
-- 使用流程：见 `docs/API.md` 末尾「使用」
+
+## 下载
+
+Release 页提供两个资产（ASCII 文件名，避免 GitHub 截断中文）：
+
+| 文件 | 平台 |
+| --- | --- |
+| `Teleprompter-2.5.2-android.apk` | Android，arm64-v8a + armeabi-v7a |
+| `Teleprompter-2.5.2-windows-x64.zip` | Windows x64，解压即用 |
 
 ## 已知边界
 

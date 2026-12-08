@@ -17,12 +17,6 @@ class Cue {
   final int ts;
   final int id;
 
-  bool get visible {
-    if (text.isEmpty) return false;
-    if (duration <= 0) return true;
-    return DateTime.now().millisecondsSinceEpoch - ts < duration;
-  }
-
   int get remainingMs {
     if (duration <= 0) return 0;
     final left = duration - (DateTime.now().millisecondsSinceEpoch - ts);
